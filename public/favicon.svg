@@ -9,10 +9,10 @@
   <rect width="512" height="512" rx="112" fill="url(#g)"/>
   
   <g fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M72 178 L146 334 L212 226 L278 334 L352 178"/>
+    <path d="M96 340 L96 180 L216 310 L336 180 L336 340"/>
   </g>
-  <g fill="none" stroke="#8b93ff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M404 178 V334"/>
-    <path d="M364 294 L404 334 L444 294"/>
+  <g fill="none" stroke="#a3e635" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M404 180 V340"/>
+    <path d="M364 300 L404 340 L444 300"/>
   </g>
 </svg>
