@@ -16,10 +16,10 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="WriteDown" />
+    <meta name="apple-mobile-web-app-title" content="markfree" />
     <script>
       try {
-        const saved = localStorage.getItem("writedown:theme");
+        const saved = localStorage.getItem("markfree:theme");
         const dark = saved
           ? saved === "dark"
           : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -28,7 +28,7 @@
         if (meta) meta.setAttribute("content", dark ? "#17181c" : "#ffffff");
       } catch {}
     </script>
-    <title>WriteDown</title>
+    <title>markfree</title>
   </head>
   <body>
     <div id="root"></div>

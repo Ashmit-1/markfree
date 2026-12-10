@@ -5,7 +5,7 @@ export interface StoredDoc {
   updatedAt: number;
 }
 
-const DB_NAME = "writedown";
+const DB_NAME = "markfree";
 const DB_VERSION = 1;
 const STORE_NAME = "documents";
 

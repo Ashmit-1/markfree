@@ -6,8 +6,8 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
-const INSTALL_DISMISSED_KEY = "writedown:install-dismissed";
-const IOS_HINT_DISMISSED_KEY = "writedown:ios-hint-dismissed";
+const INSTALL_DISMISSED_KEY = "markfree:install-dismissed";
+const IOS_HINT_DISMISSED_KEY = "markfree:ios-hint-dismissed";
 
 function readFlag(key: string): boolean {
   try {
@@ -153,7 +153,7 @@ export function PwaPrompts({ onBeforeUpdate }: PwaPromptsProps) {
       )}
       {showInstall && (
         <div className="pwa-toast" role="status">
-          <span className="pwa-toast-text">Install WriteDown for offline use.</span>
+          <span className="pwa-toast-text">Install markfree for offline use.</span>
           <button
             type="button"
             className="pwa-action"
@@ -189,7 +189,7 @@ export function PwaPrompts({ onBeforeUpdate }: PwaPromptsProps) {
       {offlineReady && (
         <div className="pwa-toast" role="status">
           <span className="pwa-toast-text">
-            WriteDown is ready to work offline.
+            markfree is ready to work offline.
           </span>
         </div>
       )}

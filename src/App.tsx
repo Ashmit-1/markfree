@@ -12,8 +12,8 @@ import { deleteDoc, getDoc, listDocs, putDoc, type StoredDoc } from "./db";
 import { PwaPrompts } from "./pwa";
 
 // Storage keys for persisted preferences.
-const THEME_KEY = "writedown:theme";
-const SIDEBAR_KEY = "writedown:sidebar";
+const THEME_KEY = "markfree:theme";
+const SIDEBAR_KEY = "markfree:sidebar";
 const SAVE_DELAY_MS = 800;
 const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 420;
@@ -349,7 +349,7 @@ export default function App() {
     <div className={`app${sidebarOpen ? " sidebar-open" : ""}`}>
       <aside className="sidebar" style={{ width: sidebarWidth }}>
         <div className="sidebar-header">
-          <span className="brand">WriteDown</span>
+          <span className="brand">markfree</span>
           <button
             type="button"
             className="icon-button"
