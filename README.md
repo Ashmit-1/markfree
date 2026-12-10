@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="public/pwa-512x512.png" alt="WriteDown logo" width="104" height="104" />
+  <img src="public/pwa-512x512.png" alt="markfree logo" width="104" height="104" />
 </p>
 
-<h1 align="center">WriteDown</h1>
+<h1 align="center">markfree</h1>
 
-<p align="center"><strong>Write it down. Markdown comes out.</strong></p>
+<p align="center"><strong>Write freely. Markdown comes out.</strong></p>
 
 <p align="center">A Notion-style markdown editor for people who think in notes, not syntax.</p>
 
 ---
 
-You know the feeling. You have an idea, you start typing, and then you have to remember whether a heading is `##` or `###`, how many pipes make a table, and where the backticks go. WriteDown removes that tax. Write like you would in a doc, type `/` when you want something - a heading, a list, a table, a code block - and export clean markdown when you are done.
+You know the feeling. You have an idea, you start typing, and then you have to remember whether a heading is `##` or `###`, how many pipes make a table, and where the backticks go. markfree removes that tax. Write like you would in a doc, type `/` when you want something - a heading, a list, a table, a code block - and export clean markdown when you are done.
 
 ## What you get
 
