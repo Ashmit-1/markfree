@@ -1,0 +1,476 @@
+:root {
+  --bg: #ffffff;
+  --bg-sidebar: #f7f7f8;
+  --bg-hover: #ececef;
+  --bg-active: #e4e4e8;
+  --text: #1f2430;
+  --text-muted: #8a8f9c;
+  --border: #e6e6ea;
+  --accent: #1f2430;
+  --accent-text: #ffffff;
+  color-scheme: light;
+
+  font-family: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="dark"] {
+  --bg: #17181c;
+  --bg-sidebar: #1c1d22;
+  --bg-hover: #26272e;
+  --bg-active: #2e3038;
+  --text: #e7e8ea;
+  --text-muted: #8b909c;
+  --border: #2a2c33;
+  --accent: #e7e8ea;
+  --accent-text: #17181c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Make the writing area use the app background in both themes. */
+html .bn-root[data-color-scheme="light"],
+html .bn-root[data-color-scheme="dark"],
+html .bn-container[data-color-scheme="light"],
+html .bn-container[data-color-scheme="dark"] {
+  --bn-colors-editor-background: var(--bg);
+}
+
+/* App shell: fixed height, panes scroll internally like a code editor. */
+.app {
+  display: flex;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 8px 16px;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+
+.doc-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px 12px;
+}
+
+.doc-item {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.doc-item:hover {
+  background: var(--bg-hover);
+}
+
+.doc-item.active {
+  background: var(--bg-active);
+}
+
+.doc-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.doc-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.doc-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.doc-item:hover .doc-delete,
+.doc-delete:focus-visible {
+  opacity: 1;
+}
+
+.doc-delete:hover {
+  color: var(--text);
+  background: var(--bg-active);
+}
+
+.sidebar-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.status {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Drag handle between sidebar and editor */
+.sidebar-resizer {
+  flex: 0 0 5px;
+  margin-left: -2px;
+  position: relative;
+  z-index: 5;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.sidebar-resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 1px;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.sidebar-resizer:hover::after,
+.sidebar-resizer:focus-visible::after {
+  background: var(--border);
+}
+
+.sidebar-resizer:focus-visible {
+  outline: 2px solid var(--text-muted);
+  outline-offset: -2px;
+}
+
+body.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+body.resizing * {
+  cursor: col-resize !important;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Main column */
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(9px + env(safe-area-inset-top, 0px)) 14px 9px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.toolbar-title {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+button.primary {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button.primary:hover {
+  opacity: 0.85;
+}
+
+/* Editor pane: fills the screen and scrolls internally. */
+.editor-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.editor-pane .bn-editor {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 40px 25vh;
+}
+
+.editor-pane .bn-container {
+  min-height: 100%;
+}
+
+/* PWA notices: small pills in the corner. */
+.pwa-toasts {
+  position: fixed;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(340px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.pwa-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  font-size: 12px;
+  pointer-events: auto;
+  animation: pwa-toast-in 0.18s ease-out;
+}
+
+@keyframes pwa-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pwa-toast-text {
+  flex: 1;
+  line-height: 1.35;
+}
+
+.pwa-action {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pwa-action:hover {
+  opacity: 0.85;
+}
+
+.pwa-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pwa-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pwa-close:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-toast {
+    animation: none;
+  }
+}
+
+/* Desktop: collapse the sidebar out of the layout. */
+@media (min-width: 721px) {
+  .app:not(.sidebar-open) .sidebar,
+  .app:not(.sidebar-open) .sidebar-resizer {
+    display: none;
+  }
+}
+
+/* Mobile: sidebar becomes an overlay drawer. */
+@media (max-width: 720px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: min(84vw, 320px) !important;
+    transform: translateX(-100%);
+    transition: transform 0.18s ease;
+    box-shadow: 0 0 24px rgb(0 0 0 / 0.18);
+  }
+
+  .app.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-resizer {
+    display: none;
+  }
+
+  .app.sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    padding: 0;
+    border: 0;
+    background: rgb(0 0 0 / 0.45);
+    cursor: default;
+  }
+
+  .toolbar {
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px 8px;
+    gap: 6px;
+  }
+
+  .sidebar-header {
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  .editor-pane .bn-editor {
+    padding: 16px 20px 30vh;
+  }
+}
+
+@media (max-width: 420px) {
+  .toolbar-title {
+    display: none;
+  }
+
+  button.primary {
+    padding: 6px 10px;
+  }
+
+  .editor-pane .bn-editor {
+    padding-inline: 14px;
+  }
+}
+
+@media (hover: none) {
+  .doc-delete {
+    opacity: 1;
+  }
+}
