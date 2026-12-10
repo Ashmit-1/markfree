@@ -349,7 +349,7 @@ export default function App() {
     <div className={`app${sidebarOpen ? " sidebar-open" : ""}`}>
       <aside className="sidebar" style={{ width: sidebarWidth }}>
         <div className="sidebar-header">
-          <span className="brand">markfree</span>
+          <span className="brand">MarkFree</span>
           <button
             type="button"
             className="icon-button"

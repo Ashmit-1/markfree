@@ -153,7 +153,7 @@ export function PwaPrompts({ onBeforeUpdate }: PwaPromptsProps) {
       )}
       {showInstall && (
         <div className="pwa-toast" role="status">
-          <span className="pwa-toast-text">Install markfree for offline use.</span>
+          <span className="pwa-toast-text">Install MarkFree for offline use.</span>
           <button
             type="button"
             className="pwa-action"
@@ -189,7 +189,7 @@ export function PwaPrompts({ onBeforeUpdate }: PwaPromptsProps) {
       {offlineReady && (
         <div className="pwa-toast" role="status">
           <span className="pwa-toast-text">
-            markfree is ready to work offline.
+            MarkFree is ready to work offline.
           </span>
         </div>
       )}

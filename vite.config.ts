@@ -12,8 +12,8 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ["favicon.svg", "apple-touch-icon.png"],
       manifest: {
-        name: "markfree",
-        short_name: "markfree",
+        name: "MarkFree",
+        short_name: "MarkFree",
         description:
           "A Notion-style markdown editor: write without the syntax, export as markdown.",
         theme_color: "#17181c",

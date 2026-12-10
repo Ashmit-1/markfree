@@ -1,12 +1,12 @@
-# markfree - Technical Documentation
+# MarkFree - Technical Documentation
 
-This document covers how markfree is built: the stack, the architecture, the data model, and the moving parts behind the editor, the PWA, and the UI.
+This document covers how MarkFree is built: the stack, the architecture, the data model, and the moving parts behind the editor, the PWA, and the UI.
 
 For the product introduction, see [README.md](README.md).
 
 ## 1. Overview
 
-markfree is a client-only single-page application. There is no backend, no API, and no network dependency after the assets load. The browser is the entire runtime: editing happens in memory, documents persist in IndexedDB, preferences in localStorage, and a service worker makes the app shell available offline.
+MarkFree is a client-only single-page application. There is no backend, no API, and no network dependency after the assets load. The browser is the entire runtime: editing happens in memory, documents persist in IndexedDB, preferences in localStorage, and a service worker makes the app shell available offline.
 
 - **Source of truth for a document:** the active editor's block tree, serialized to JSON and saved to IndexedDB.
 - **Source of truth for markdown:** the editor, via BlockNote's markdown exporter.
@@ -167,12 +167,12 @@ Configured with `VitePWA` in `vite.config.ts`:
 
 - `registerType: "prompt"` - a new service worker waits instead of silently taking over.
 - `injectRegister: null` - registration is done by `useRegisterSW()` in `src/pwa.tsx` via `virtual:pwa-register/react`.
-- Manifest: name/short name `markfree`, `display: "standalone"`, `start_url`/`scope` `/`, dark theme/background colors, 192/512 icons plus a maskable 512 icon, and an Apple touch icon.
+- Manifest: name/short name `MarkFree`, `display: "standalone"`, `start_url`/`scope` `/`, dark theme/background colors, 192/512 icons plus a maskable 512 icon, and an Apple touch icon.
 - Workbox precaches the app shell (`**/*.{js,css,html,svg,png,ico,woff2}`, ~49 entries) with `navigateFallback: "index.html"` and `cleanupOutdatedCaches: true`.
 
 ### Install flow
 
-- Listens for `beforeinstallprompt`, calls `preventDefault()`, stores the event, and shows a small dismissible pill: *"Install markfree for offline use."*
+- Listens for `beforeinstallprompt`, calls `preventDefault()`, stores the event, and shows a small dismissible pill: *"Install MarkFree for offline use."*
 - Clicking **Install** calls `event.prompt()` and reads `userChoice`; `appinstalled` hides the UI permanently.
 - If already running in standalone display mode, no prompt is shown.
 - iOS Safari never fires `beforeinstallprompt`, so a one-time hint explains Share → Add to Home Screen instead.
