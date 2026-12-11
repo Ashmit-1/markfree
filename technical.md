@@ -22,6 +22,7 @@ MarkFree is a client-only single-page application. There is no backend, no API, 
 | Language | TypeScript 7 |
 | PWA | `vite-plugin-pwa` 2 (Workbox under the hood) |
 | Linting | oxlint |
+| Icon generation | sharp (dev dependency, used by `scripts/generate-icons.mjs`) |
 | Styling | Plain CSS with custom properties, plus BlockNote's Mantine theme CSS |
 
 No state-management library, no router, no CSS framework, no editor model written from scratch - BlockNote/ProseMirror does the heavy lifting.
@@ -40,7 +41,8 @@ Key dependencies as declared in `package.json`:
   "typescript": "~7.0.2",
   "vite": "^8.4.0",
   "vite-plugin-pwa": "^2.0.0",
-  "oxlint": "^1.94.0"
+  "oxlint": "^1.94.0",
+  "sharp": "..."
 }
 ```
 
@@ -50,7 +52,10 @@ Key dependencies as declared in `package.json`:
 .
 ├── index.html            app shell, meta tags, pre-paint theme script
 ├── vite.config.ts        Vite + PWA (manifest, service worker) config
-├── public/               favicon and PWA icons (PNG + SVG)
+├── AGENTS.md             agent navigation entry point (one per directory)
+├── public/               generated favicon and PWA icons (PNG + SVG)
+├── scripts/
+│   └── generate-icons.mjs  renders the logo SVG to the icons in public/
 ├── src/
 │   ├── main.tsx          React entry point (StrictMode)
 │   ├── App.tsx           app shell, document state, autosave, layout, theming
@@ -58,8 +63,13 @@ Key dependencies as declared in `package.json`:
 │   ├── pwa.tsx           install / update / offline-ready prompts
 │   ├── index.css         all application styles and theme variables
 │   └── vite-env.d.ts     Vite and PWA virtual-module types
-└── technical.md
+├── README.md
+├── technical.md
+└── LICENSE
 ```
+
+Every directory carries an `AGENTS.md` that describes its contents and routes to the next
+directory, so an agent (or a new contributor) can navigate the repo top-down.
 
 ## 4. Editor
 
@@ -196,6 +206,7 @@ Once installed/precached, the entire app shell is served from the service worker
 | `npm run build` | TypeScript project build (`tsc -b`) followed by the Vite production build (also emits the PWA manifest and service worker) |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | oxlint |
+| `npm run icons` | Renders the logo SVG to the PNG icons and favicon in `public/` (uses sharp) |
 
 ## 10. Browser support
 
