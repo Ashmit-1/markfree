@@ -106,6 +106,7 @@ export default function App() {
   const [docs, setDocs] = useState<StoredDoc[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [status, setStatus] = useState<SaveStatus>("idle");
+  const [copied, setCopied] = useState(false);
   const [theme, setTheme] = useState<Theme>(readTheme);
   const initialSidebar = useMemo(() => readSidebar(), []);
   const [sidebarOpen, setSidebarOpen] = useState(initialSidebar.open);
@@ -113,6 +114,7 @@ export default function App() {
 
   const activeIdRef = useRef<string | null>(null);
   const saveTimer = useRef<number | undefined>(undefined);
+  const copiedTimer = useRef<number | undefined>(undefined);
   const initRef = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
@@ -315,6 +317,26 @@ export default function App() {
     URL.revokeObjectURL(url);
   }, [editor]);
 
+  const copyMarkdown = useCallback(async () => {
+    const markdown = editor.blocksToMarkdownLossy(editor.document);
+    try {
+      await navigator.clipboard.writeText(markdown);
+    } catch {
+      // Clipboard API needs a secure context; fall back for plain HTTP.
+      const textarea = document.createElement("textarea");
+      textarea.value = markdown;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+    setCopied(true);
+    window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopied(false), 1500);
+  }, [editor]);
+
   const toggleTheme = useCallback(() => {
     setTheme((current) => (current === "light" ? "dark" : "light"));
   }, []);
@@ -445,6 +467,15 @@ export default function App() {
             </button>
             <button
               type="button"
+              className="icon-button"
+              onClick={() => void copyMarkdown()}
+              title={copied ? "Copied!" : "Copy markdown"}
+              aria-label={copied ? "Markdown copied" : "Copy markdown"}
+            >
+              {copied ? <CheckIcon /> : <CopyIcon />}
+            </button>
+            <button
+              type="button"
               className="primary"
               onClick={exportMarkdown}
             >
@@ -551,6 +582,43 @@ function PanelLeftIcon() {
     >
       <rect x="3" y="4" width="18" height="16" rx="2" />
       <path d="M9 4v16" />
+    </svg>
+  );
+}
+
+function CopyIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="8" y="8" width="14" height="14" rx="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
     </svg>
   );
 }

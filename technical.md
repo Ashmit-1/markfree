@@ -89,6 +89,8 @@ Markdown conversion uses BlockNote's exporter:
 const markdown = editor.blocksToMarkdownLossy(editor.document);
 ```
 
+The toolbar's copy button writes the same markdown to the clipboard (showing a checkmark for 1.5s), while **Export .md** downloads it as a file. Both are wired in `src/App.tsx`.
+
 The "lossy" qualifier matters: markdown cannot represent every editor construct (for example custom text colors or editor-only block types), so those are approximated or dropped on export. Standard structures - headings, lists, tables, code, links - round-trip well.
 
 Switching documents replaces the whole block tree:

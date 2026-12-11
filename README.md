@@ -16,7 +16,7 @@ You know the feeling. You have an idea, you start typing, and then you have to r
 
 - **A slash menu for everything.** Type `/` and pick heading, sub-heading, bullet list, numbered list, table, quote, code, checklist, and more.
 - **Rich editing without the markup.** Bold, italics, links, highlights - all WYSIWYG, no syntax on screen.
-- **Markdown out.** One click exports the whole document as a `.md` file, named after its title.
+- **Markdown out.** Copy the markdown to your clipboard, or export the whole document as a `.md` file named after its title.
 - **Notes that stay put.** Documents live in your browser. No account, no server, no upload.
 - **A sidebar like your favorite AI apps.** Every note is listed on the left; switch between them, resize or collapse the sidebar, delete what you do not need.
 - **Works offline, installs like an app.** It is a Progressive Web App - install it once and keep writing on a plane.
