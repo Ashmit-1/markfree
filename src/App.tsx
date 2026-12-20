@@ -4,6 +4,12 @@ import type {
   PointerEvent as ReactPointerEvent,
 } from "react";
 import { useCreateBlockNote } from "@blocknote/react";
+import {
+  BlockNoteSchema,
+  createCodeBlockSpec,
+  defaultBlockSpecs,
+} from "@blocknote/core";
+import { codeBlockOptions, syntaxHighlighter } from "@blocknote/code-block";
 import { BlockNoteView } from "@blocknote/mantine";
 import type { PartialBlock } from "@blocknote/core";
 import "@blocknote/core/fonts/inter.css";
@@ -26,6 +32,14 @@ const DATE_FORMAT = new Intl.DateTimeFormat(undefined, {
 
 type Theme = "light" | "dark";
 type SaveStatus = "idle" | "saving" | "saved";
+
+// Code blocks get a language picker and Shiki syntax highlighting.
+const schema = BlockNoteSchema.create({
+  blockSpecs: {
+    ...defaultBlockSpecs,
+    codeBlock: createCodeBlockSpec(codeBlockOptions),
+  },
+});
 
 function newId(): string {
   return typeof crypto.randomUUID === "function"
@@ -101,7 +115,10 @@ function readSidebar(): { open: boolean; width: number } {
 }
 
 export default function App() {
-  const editor = useCreateBlockNote();
+  const editor = useCreateBlockNote({
+    schema,
+    extensions: [syntaxHighlighter],
+  });
 
   const [docs, setDocs] = useState<StoredDoc[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
