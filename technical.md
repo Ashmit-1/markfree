@@ -18,6 +18,7 @@ MarkFree is a client-only single-page application. There is no backend, no API, 
 | --- | --- |
 | UI framework | React 19 + React DOM |
 | Editor | [BlockNote](https://www.blocknotejs.org/) (`@blocknote/core`, `@blocknote/react`, `@blocknote/mantine`) |
+| Code highlighting | `@blocknote/code-block` (Shiki) |
 | Build tool | Vite 8 with `@vitejs/plugin-react` |
 | Language | TypeScript 7 |
 | PWA | `vite-plugin-pwa` 2 (Workbox under the hood) |
@@ -31,6 +32,7 @@ Key dependencies as declared in `package.json`:
 
 ```json
 "dependencies": {
+  "@blocknote/code-block": "^0.57.1",
   "@blocknote/core": "^0.57.1",
   "@blocknote/mantine": "^0.57.1",
   "@blocknote/react": "^0.57.1",
@@ -92,6 +94,15 @@ const markdown = editor.blocksToMarkdownLossy(editor.document);
 The toolbar's copy button writes the same markdown to the clipboard (showing a checkmark for 1.5s), while **Export .md** downloads it as a file. Both are wired in `src/App.tsx`.
 
 The "lossy" qualifier matters: markdown cannot represent every editor construct (for example custom text colors or editor-only block types), so those are approximated or dropped on export. Standard structures - headings, lists, tables, code, links - round-trip well.
+
+### Syntax highlighting
+
+Code blocks are highlighted with Shiki through `@blocknote/code-block`:
+
+- `src/App.tsx` builds a custom schema with `createCodeBlockSpec(codeBlockOptions)`, which adds the language picker (47 languages) to code blocks.
+- `syntaxHighlighter` is registered as an editor extension; it lazily creates the Shiki highlighter on first use.
+- Language grammars are split into separate chunks by the bundler, so they load on demand rather than up front.
+- Code blocks keep BlockNote's dark code surface in both themes, matched by the GitHub dark token palette.
 
 Switching documents replaces the whole block tree:
 
