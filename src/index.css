@@ -328,6 +328,17 @@ button.primary:hover {
   background-color: rgb(255 255 255 / 0.08);
 }
 
+/* The native dropdown ignores the select's color; give it readable colors. */
+[data-theme="dark"]
+  .editor-pane
+  .bn-block-content[data-content-type="codeBlock"]
+  > div
+  > select
+  option {
+  color: var(--text);
+  background-color: var(--bg-sidebar);
+}
+
 /* PWA notices: small pills in the corner. */
 .pwa-toasts {
   position: fixed;
