@@ -558,7 +558,16 @@ export default function App() {
             </button>
           </div>
         </header>
-        <main className="editor-pane">
+        <main
+          className="editor-pane"
+          // The editor steals mousedown from the code block language select;
+          // stop it in the capture phase so the native dropdown can open.
+          onMouseDownCapture={(event) => {
+            if ((event.target as HTMLElement).closest("select")) {
+              event.stopPropagation();
+            }
+          }}
+        >
           <BlockNoteView
             editor={editor}
             theme={theme}
