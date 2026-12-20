@@ -100,6 +100,8 @@ The "lossy" qualifier matters: markdown cannot represent every editor construct 
 Code blocks are highlighted with Shiki through `@blocknote/code-block`:
 
 - `src/App.tsx` builds a custom schema with `createCodeBlockSpec(codeBlockOptions)`, which adds the language picker (47 languages) to code blocks.
+- The picker stays visible at low opacity instead of appearing only on hover, so the language is always discoverable.
+- New code blocks inherit the last language the user picked (persisted in `localStorage`), so writing Python repeatedly doesn't require reselecting it.
 - `syntaxHighlighter` is registered as an editor extension; it lazily creates the Shiki highlighter on first use.
 - Language grammars are split into separate chunks by the bundler, so they load on demand rather than up front.
 - Code blocks keep BlockNote's dark code surface in both themes, matched by the GitHub dark token palette.
@@ -162,6 +164,7 @@ Titles are derived from the first non-empty line of the exported markdown, with 
 | `markfree:sidebar` | JSON `{ open: boolean, width: number }` |
 | `markfree:install-dismissed` | `"1"` once the install pill is dismissed |
 | `markfree:ios-hint-dismissed` | `"1"` once the iOS install hint is dismissed |
+| `markfree:last-code-language` | Last language picked in a code block |
 
 ### Failure handling
 
