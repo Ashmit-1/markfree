@@ -308,6 +308,26 @@ button.primary:hover {
   min-height: 100%;
 }
 
+/* Language picker: always visible, but quiet, instead of hover-only. */
+.editor-pane .bn-block-content[data-content-type="codeBlock"] > div > select {
+  opacity: 0.45;
+  color: rgb(255 255 255 / 0.72);
+  font: inherit;
+  font-size: 0.75em;
+  padding: 2px 16px 2px 6px;
+  border-radius: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.editor-pane .bn-block-content[data-content-type="codeBlock"] > div > select:hover,
+.editor-pane .bn-block-content[data-content-type="codeBlock"] > div > select:focus-visible {
+  opacity: 1;
+  background-color: rgb(255 255 255 / 0.08);
+}
+
 /* PWA notices: small pills in the corner. */
 .pwa-toasts {
   position: fixed;

@@ -20,6 +20,7 @@ import { PwaPrompts } from "./pwa";
 // Storage keys for persisted preferences.
 const THEME_KEY = "markfree:theme";
 const SIDEBAR_KEY = "markfree:sidebar";
+const LAST_CODE_LANGUAGE_KEY = "markfree:last-code-language";
 const SAVE_DELAY_MS = 800;
 const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 420;
@@ -87,6 +88,17 @@ function readTheme(): Theme {
     : "light";
 }
 
+/** Last code language the user picked, so new code blocks start with it. */
+function readLastCodeLanguage(): string {
+  try {
+    const saved = localStorage.getItem(LAST_CODE_LANGUAGE_KEY);
+    if (saved && saved in codeBlockOptions.supportedLanguages) return saved;
+  } catch {
+    // ignore
+  }
+  return codeBlockOptions.defaultLanguage;
+}
+
 function isMobile(): boolean {
   return window.matchMedia(MOBILE_QUERY).matches;
 }
@@ -132,6 +144,8 @@ export default function App() {
   const activeIdRef = useRef<string | null>(null);
   const saveTimer = useRef<number | undefined>(undefined);
   const copiedTimer = useRef<number | undefined>(undefined);
+  const lastCodeLanguageRef = useRef(readLastCodeLanguage());
+  const loadedBlockIdsRef = useRef<Set<string>>(new Set());
   const initRef = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
@@ -236,12 +250,56 @@ export default function App() {
         doc.blocks.length > 0
           ? (doc.blocks as PartialBlock[])
           : [{ type: "paragraph" as const, content: "" }];
+      // Don't let the "last language" default rewrite blocks of a loaded doc.
+      loadedBlockIdsRef.current = new Set(
+        blocks.flatMap((block) => (typeof block.id === "string" ? [block.id] : [])),
+      );
       editor.replaceBlocks(editor.document, blocks);
     })();
     return () => {
       cancelled = true;
     };
   }, [activeId, editor]);
+
+  // New code blocks inherit the last language the user picked. Any language
+  // change is remembered for the next block and across sessions.
+  useEffect(() => {
+    return editor.onChange((_instance, { getChanges }) => {
+      const changes = getChanges();
+      for (const change of changes) {
+        if (change.type === "delete") continue;
+        const block = change.block;
+        if (block.type !== "codeBlock") continue;
+        if (loadedBlockIdsRef.current.has(block.id)) continue;
+
+        const language = block.props.language;
+        const prev = change.type === "insert" ? undefined : change.prevBlock;
+
+        if (!prev || prev.type !== "codeBlock") {
+          // A paragraph turned into a code block (slash menu, markdown fence):
+          // start it with the last language the user picked.
+          if (
+            language === codeBlockOptions.defaultLanguage &&
+            lastCodeLanguageRef.current !== codeBlockOptions.defaultLanguage
+          ) {
+            editor.updateBlock(block.id, {
+              props: { language: lastCodeLanguageRef.current },
+            });
+          }
+          continue;
+        }
+        if (prev.props.language === language) continue;
+
+        // The user picked a language: remember it for the next code block.
+        lastCodeLanguageRef.current = language;
+        try {
+          localStorage.setItem(LAST_CODE_LANGUAGE_KEY, language);
+        } catch {
+          // ignore
+        }
+      }
+    });
+  }, [editor]);
 
   const saveNow = useCallback(async () => {
     window.clearTimeout(saveTimer.current);
